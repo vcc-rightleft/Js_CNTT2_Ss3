@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý phản hồi</title>
+</head>
+<body>
+  <script>
+    let total = 0;
+    let complaintHigh = 0;
+    let complaintMedium = 0;
+    let complaintLow = 0;
+    let suggestion = 0;
+    let positive = 0;
+
+    while (true) {
+      let choice = prompt("Có khiếu nại/phản hồi mới từ bạn đọc không? (có/không)");
+      if (!choice || choice.toLowerCase() === "không") {
+        break;
+      }
+
+      if (choice.toLowerCase() === "có") {
+        let name = prompt("Tên bạn đọc (không được để trống):");
+        while (!name || name.trim() === "") {
+          name = prompt("Tên không hợp lệ. Vui lòng nhập lại tên bạn đọc:");
+        }
+
+        let cardId = prompt("Mã thẻ bạn đọc (nếu có):");
+        let type = +prompt("Loại phản hồi (nhập số):\n1 = Phàn nàn / Khiếu nại\n2 = Đề xuất cải thiện\n3 = Phản hồi tích cực / Khen ngợi");
+        
+        let severity = 0;
+        if (type === 1) {
+          severity = +prompt("Mức độ nghiêm trọng:\n1 = Nhẹ\n2 = Trung bình\n3 = Nghiêm trọng");
+        }
+
+        let content = prompt("Nội dung ngắn gọn:");
+
+        total++;
+
+        if (type === 1 && severity === 3) {
+          console.log("→ Chuyển ngay lãnh đạo - Khiếu nại nghiêm trọng");
+          complaintHigh++;
+        } else if (type === 1 && severity === 2) {
+          console.log("→ Ghi nhận, sẽ xử lý trong ngày - Khiếu nại trung bình");
+          complaintMedium++;
+        } else if (type === 1 && severity === 1) {
+          console.log("→ Xử lý ngay tại quầy - Khiếu nại nhẹ");
+          complaintLow++;
+        } else if (type === 2) {
+          console.log("→ Cảm ơn! Đề xuất đã được ghi nhận");
+          suggestion++;
+        } else if (type === 3) {
+          console.log("→ Cảm ơn bạn đã phản hồi tích cực!");
+          positive++;
+        }
+      }
+    }
+
+    alert("Báo cáo chi tiết:\nTổng số phản hồi/khiếu nại đã xử lý: " + total + "\nSố khiếu nại nghiêm trọng (mức 3): " + complaintHigh + "\nSố khiếu nại trung bình (mức 2): " + complaintMedium + "\nSố khiếu nại nhẹ (mức 1): " + complaintLow + "\nSố đề xuất cải thiện: " + suggestion + "\nSố phản hồi tích cực: " + positive);
+  </script>
+</body>
+</html>

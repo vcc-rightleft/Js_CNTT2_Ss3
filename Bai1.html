@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let nameUser;
+    let bookName;
+    let date;
+    let input=+prompt("Hôm nay có bao nhiêu lượt mượn sách");
+    for(let i=0;i<input;i++){
+      nameUser=prompt("Nhap ten nguoi dung");
+      bookName=prompt("Nhap ten sach")
+      date=prompt("Nhap vao ngay muon")
+    }
+    if(date>14){
+      alert("Cảnh báo: thời gian mượn vượt quy định")
+    }else{
+      alert("Mượn thành công")
+    }
+  </script>
+</body>
+</html>

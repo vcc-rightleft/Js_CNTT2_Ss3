@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let inputN;
+      let tongSoLuot = 0;
+
+      while (true) {
+        inputN = prompt("Hôm nay có bao nhiêu lượt trả sách?");
+        tongSoLuot = parseInt(inputN);
+
+        if (tongSoLuot > 0) {
+          break;
+        }
+        alert("Vui lòng nhập một số nguyên dương (lớn hơn 0)!");
+      }
+
+      let soLuotMuon = 0;
+
+      for (let i = 1; i <= tongSoLuot; i++) {
+        let tenNguoi = prompt("Lượt " + i + ": Tên người trả?");
+        let tenSach = prompt("Lượt " + i + ": Tên sách?");
+        let soNgay = 0;
+
+        while (true) {
+          let inputNgay = prompt(
+            "Số ngày đã mượn thực tế cho cuốn: " + tenSach,
+          );
+          soNgay = parseInt(inputNgay);
+
+          if (soNgay >= 1) {
+            break;
+          }
+          alert("Số ngày không hợp lệ! Vui lòng nhập số nguyên từ 1 trở lên.");
+        }
+
+        if (soNgay <= 14) {
+          alert("Kết quả: Trả đúng hạn");
+        } else if (soNgay >= 15 && soNgay <= 21) {
+          alert("Kết quả: Trả muộn nhẹ. Phạt nhắc nhở!");
+          soLuotMuon++;
+        } else {
+          alert("Kết quả: Quá hạn nghiêm trọng. Cần ghi biên bản phạt!");
+          soLuotMuon++;
+        }
+      }
+
+      console.log("Tổng số lượt trả sách: " + tongSoLuot);
+      console.log("Số lượt trả muộn (≥ 15 ngày): " + soLuotMuon);
+
+      alert(
+        "Thống kê: " +
+          tongSoLuot +
+          " lượt trả, trong đó " +
+          soLuotMuon +
+          " lượt muộn.",
+      );
+    </script>
+  </body>
+</html>
